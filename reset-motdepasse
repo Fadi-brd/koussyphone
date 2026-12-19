@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Réinitialiser le mot de passe — KOUSSY PHONE</title>
+</head>
+<body>
+  <h2>Réinitialiser le mot de passe</h2>
+
+  <form id="reset-form">
+    <input id="password" type="password"
+      placeholder="Nouveau mot de passe" required minlength="8">
+    <button type="submit">Enregistrer</button>
+  </form>
+
+  <p id="message"></p>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="/js/config.js"></script>
+
+  <script>
+    const message = document.getElementById("message");
+
+    document.getElementById("reset-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      if (!window.sb) {
+        message.textContent = "Erreur de connexion Supabase.";
+        return;
+      }
+
+      const { error } = await window.sb.auth.updateUser({
+        password: document.getElementById("password").value
+      });
+
+      if (error) {
+        message.textContent = error.message;
+        return;
+      }
+
+      message.textContent = "Mot de passe modifié avec succès.";
+    });
+  </script>
+</body>
+</html>
